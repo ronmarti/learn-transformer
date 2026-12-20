@@ -1,0 +1,15 @@
+tests/*
+.devcontainer/*
+.github/*
+.git
+.venv
+**/__pycache__
+**/*.pyc
+.claude
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+.env
+.env.*
+secrets
+runs

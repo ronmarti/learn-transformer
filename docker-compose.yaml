@@ -1,0 +1,16 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: prod-cpu
+    # Keep logs and checkpoints on the host.
+    volumes:
+      - ./runs:/app/runs
+    # DataLoader workers share tensors through /dev/shm; the 64 MB default is too small.
+    shm_size: ${SHM_SIZE:-2gb}
+    deploy:
+      resources:
+        limits:
+          memory: ${MEMORY_LIMIT:-4g}
+

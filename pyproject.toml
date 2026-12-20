@@ -1,0 +1,62 @@
+[project]
+name = "pytorch-base"
+version = "0.1.0"
+description = "Base repository for PyTorch Lightning projects."
+authors = [
+    {name = "Martin",email = "martin.ron@factorio.cz"}
+]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "lightning (>=2.6.6,<3.0.0)",
+    "tensorboard (>=2.22.0,<3.0.0)",
+    "torchmetrics (>=1.0.0,<3.0.0)",
+    "torch (==2.15.0)",
+    "safetensors (>=0.5.0,<1.0.0)",
+]
+
+# Pick the PyTorch build: `poetry install -E cpu` (the default) or `poetry install -E cuda`.
+[project.optional-dependencies]
+cpu = []
+cuda = []
+
+[tool.poetry]
+requires-poetry = ">=2.0"
+# Poetry only manages dependencies here; the code runs from the checkout.
+package-mode = false
+
+# The extra selects the wheel index torch comes from. This relies on
+# installer.re-resolve in poetry.toml; without it Poetry installs both builds.
+[tool.poetry.dependencies]
+torch = [
+    { markers = "extra != 'cuda'", source = "pytorch-cpu" },
+    { markers = "extra == 'cuda'", source = "pytorch-cuda" },
+]
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.0,<10.0"
+ruff = ">=0.12,<1.0"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# Ruff's default rules plus import sorting.
+extend-select = ["I"]
+
+[[tool.poetry.source]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+priority = "explicit"
+
+# CUDA 13.2 wheels; they bundle the CUDA runtime, so only the host NVIDIA driver is needed.
+[[tool.poetry.source]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu132"
+priority = "explicit"
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,17 @@
+# GPU override for local runs on an NVIDIA host:
+#   docker compose -f docker-compose.yaml -f docker-compose.gpu.yaml up --build
+# Requires the NVIDIA driver plus the NVIDIA Container Toolkit (or Docker Desktop with WSL2 GPU support).
+services:
+  app:
+    build:
+      target: prod-gpu
+    deploy:
+      resources:
+        limits:
+          # CUDA PyTorch needs far more host RAM than the CPU default allows.
+          memory: ${GPU_MEMORY_LIMIT:-8g}
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

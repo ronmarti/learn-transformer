@@ -1,0 +1,3 @@
+# Needed to install only the PyTorch build chosen with --extras (see pyproject.toml).
+[installer]
+re-resolve = true

@@ -1,0 +1,27 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+      target: dev
+    restart: always
+    # env_file:
+    #   - ./secrets/.env
+    ports:
+      - 6006:6006 # TensorBoard; start it with --bind_all
+    volumes:
+      - .:/workspace:delegated
+    command: sleep infinity
+    shm_size: 2gb
+    # Expose the host NVIDIA GPU(s); needs the NVIDIA Container Toolkit or Docker Desktop WSL2 GPU support.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+# volumes:
+#   data:
+#     driver: local
